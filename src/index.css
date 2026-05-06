@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    @apply bg-atm-bg text-atm-text;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-atm-surface;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-atm-green rounded-full;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-atm-card border border-atm-border rounded-2xl;
+  }
+  
+  .btn-primary {
+    @apply bg-atm-green hover:bg-atm-green-light text-black font-semibold py-3 px-6 rounded-xl
+           transition-all duration-200 hover:shadow-[0_0_20px_rgba(16,185,129,0.4)]
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply bg-atm-surface hover:bg-atm-card text-atm-text font-medium py-3 px-6 rounded-xl
+           border border-atm-border transition-all duration-200 active:scale-95;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(16, 185, 129, 0.8), 0 0 20px rgba(16, 185, 129, 0.4);
+  }
+
+  .border-glow {
+    box-shadow: 0 0 15px rgba(16, 185, 129, 0.2), inset 0 0 15px rgba(16, 185, 129, 0.05);
+    border-color: rgba(16, 185, 129, 0.5) !important;
+  }
+
+  .oled-screen {
+    background: #000000;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    color: #00ff41;
+    text-shadow: 0 0 8px rgba(0, 255, 65, 0.8);
+    border: 2px solid #1a1a1a;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .oled-screen::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .banknote {
+    @apply rounded-lg flex items-center justify-center font-bold select-none;
+    border: 2px solid rgba(255,255,255,0.2);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+
+  .step-complete {
+    @apply bg-atm-green text-black;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
+  }
+
+  .step-active {
+    @apply bg-atm-green text-black;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.6), 0 0 40px rgba(16, 185, 129, 0.2);
+  }
+
+  .step-inactive {
+    @apply bg-atm-card text-atm-muted border border-atm-border;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: linear-gradient(135deg, #10b981, #34d399, #6ee7b7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  
+  .noise-bg {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+}
+
+/* Cursor blink for OLED terminal */
+.cursor-blink::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+  color: #00ff41;
+  text-shadow: 0 0 8px rgba(0, 255, 65, 0.8);
+}
+
+/* Scan animation ring */
+@keyframes scan-ring {
+  0% { stroke-dashoffset: 251; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.scan-ring {
+  animation: scan-ring 3s ease-in-out forwards;
+  stroke-dasharray: 251;
+  stroke-dashoffset: 251;
+}
+
+/* Floating badge pulse */
+@keyframes pulse-badge {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.02); }
+}
+
+.pulse-badge {
+  animation: pulse-badge 3s ease-in-out infinite;
+}
+
+/* Gradient mesh background */
+.mesh-bg {
+  background: 
+    radial-gradient(ellipse at 20% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(52, 211, 153, 0.03) 0%, transparent 50%),
+    #0a0a0a;
+}
